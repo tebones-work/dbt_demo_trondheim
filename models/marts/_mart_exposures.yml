@@ -1,0 +1,49 @@
+version: 2
+
+exposures:
+
+  - name: jaffle_shop_sales_dashboard
+    label: Jaffle Shop Salgsrapport
+    type: dashboard
+    maturity: high
+    description: >
+      Salgsrapport som viser omsetning, ordrer og kundeadferd over tid,
+      fordelt på lokasjon og produktkategori.
+    depends_on:
+      - ref('fct_orders')
+      - ref('fct_order_items')
+      - ref('dim_customers')
+      - ref('dim_products')
+      - ref('dim_locations')
+      - ref('dim_dates')
+    owner:
+      name: Data Team
+      email: data@jaffle-shop.com
+
+  - name: jaffle_shop_customer_report
+    label: Jaffle Shop Kunderapport
+    type: dashboard
+    maturity: medium
+    description: >
+      Kunderapport med livstidsverdi, kundetype (new/returning)
+      og kjøpshistorikk per kunde.
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
+    owner:
+      name: Data Team
+      email: data@jaffle-shop.com
+
+  - name: jaffle_shop_product_analysis
+    label: Jaffle Shop Produktanalyse
+    type: analysis
+    maturity: low
+    description: >
+      Analyse av produktsalg, bruttomargin og fordelingen mellom
+      mat- og drikkeprodukter per ordre.
+    depends_on:
+      - ref('fct_order_items')
+      - ref('dim_products')
+    owner:
+      name: Data Team
+      email: data@jaffle-shop.com
